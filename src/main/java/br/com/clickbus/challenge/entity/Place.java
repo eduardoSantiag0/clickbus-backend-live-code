@@ -54,4 +54,13 @@ public class Place {
     public PlaceDTO convertToDTO() {
         return PlaceDTO.of(this.name, this.slug, this.city, this.state);
     }
+
+    public void updateFromDTO(@NotNull PlaceDTO dto) {
+        this.name = dto.getName();
+        this.slug = dto.getSlug();
+        this.city = dto.getCity();
+        this.state = dto.getState();
+        this.updatedAt = LocalDateTime.now();
+    }
+
 }
